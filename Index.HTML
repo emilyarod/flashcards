@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam flashcards: Strategy &amp; Negotiation</title>
+<style>
+:root{--bg:#f6f5f1;--fg:#1d1d1b;--mut:#6b6a64;--card:#fff;--bd:#d9d7cf;--ac:#1f5eff;--ok:#1a7f4b;--no:#b3401f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#eeede8;--mut:#9a988f;--card:#222220;--bd:#3a3935;--ac:#6f9bff;--ok:#4cc38a;--no:#ef8a68;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#eeede8;--mut:#9a988f;--card:#222220;--bd:#3a3935;--ac:#6f9bff;--ok:#4cc38a;--no:#ef8a68;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.15rem;margin:4px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.stat{color:var(--mut);font-size:.9rem;margin-left:auto}
+#card{min-height:260px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;margin:12px 0}
+.tag{font-size:.8rem;color:var(--ac);margin-bottom:12px;font-weight:600}
+.txt{font-size:1.15rem;white-space:pre-line}
+.back .txt{font-size:1rem}
+.hint{color:var(--mut);font-size:.85rem;margin-top:16px}
+#ok{border-color:var(--ok);color:var(--ok)}#no{border-color:var(--no);color:var(--no)}
+</style></head><body><main>
+<h1>Exam flashcards</h1>
+<div class="row"><button id="d0" class="on">Strategy</button><button id="d1">Negotiation</button><button id="rv">Review only</button><button id="sh">Shuffle</button><span class="stat" id="st"></span></div>
+<div id="card" tabindex="0"></div>
+<div class="row"><button id="pv">← Prev</button><button id="fl">Flip</button><button id="nx">Next →</button><button id="no">Review again</button><button id="ok">Got it</button></div>
+<script>
+const D=[[
+"S1 · Definitions|Strategy: definition?|The long-term direction of an organisation, shaped by choices about its resources and scope.\nChandler: long-run goals, courses of action, resource allocation. Drucker: theory of how to gain competitive advantage. Porter: deliberately choosing a different set of activities for a unique mix of value. Mintzberg: a pattern in a stream of decisions. Rumelt: coherent mix of analysis, policies and action answering a high-stakes challenge.",
+"S1 · Direction|Three horizons of strategy?|H1: defend and extend the current business. H2: look for new sources of profit. H3: stay open to future, emerging opportunities.",
+"S1 · Direction|Vision vs mission vs core values?|Vision: the future the firm wants to create (aspiration). Mission: what it is fundamentally there to do day to day, the way towards the vision. Core values: beliefs and behavioural norms, part of the culture.",
+"S1 · Levels|Three levels of strategy and three branches of study?|Corporate (scope, M&A, divestment), business (one business in its market), functional (resources, processes, people). Branches: context (environments), content (options and their merits), process (how strategy is formed and implemented). A strategy statement covers goals, scope and advantage.",
+"S2 · PESTEL|PESTEL: six factors, and market vs non-market?|Political, Economic, Socio-cultural, Technological, Ecological, Legal. Market environment: suppliers, customers, competitors (economic interactions). Non-market: social, political, legal, ecological factors.",
+"S2 · PESTEL|PESTEL detail to remember?|Political analysis: evaluate importance of factors, then political risk analysis. Economic: cyclical industries (discretionary spend, high fixed costs). Technological indicators: R&D budgets, patents, citations, new product announcements, media coverage. Ecological: pollution control, product stewardship, sustainable development.",
+"S2 · Uncertainty|Forecasting approaches and types of change?|Single-point (high certainty), range (less certain), alternative futures (least certain, distinct scenarios). Megatrends: slow, broad, long-term. Inflexion points: trend changes direction. Weak signals: unstructured hints (noise or signal?).",
+"S2 · Uncertainty|Scenario analysis: the steps?|Define scope, identify key drivers (impact and uncertainty), develop scenario stories, identify impacts (robustness check), monitor progress.",
+"S2 · Five Forces|Porter’s five forces?|Rivalry, threat of new entrants, threat of substitutes, buyer power, supplier power. Together they determine industry profitability.",
+"S2 · Five Forces|When is buyer power high? Supplier power?|Buyers: few large customers, low switching costs, can self-supply, buyer group under cost pressure, purchase barely affects their quality. Suppliers: few dominate, costly switching, can enter the industry, highly differentiated inputs.",
+"S2 · Five Forces|Barriers to entry? Substitutes?|Barriers: scale and experience, access to supply and distribution, capital needs, legislation, expected retaliation. Substitutes come from outside the industry; lower switching cost means higher threat; price/performance is critical.",
+"S2 · Value net|Value net vs five forces?|Value net centres on a focal firm’s interactions and adds complementors, who make customers value your product more. Features: unique complements, ecosystem leaders, network effects.",
+"S2 · Brand value|Relief-from-royalty (Prada example)?|Brand value = present value of royalties avoided by owning the trademark. Steps: forecast brand revenue, apply royalty rate, tax-adjust, discount, add terminal value (next after-tax royalty ÷ (discount − growth)). Prada: 15% royalty, 25% tax, 9% discount, 2.5% growth gave about €6.9bn. Discount rate: money now beats later and covers risk.",
+"S2 · Fashion|Luxury vs mainstream fashion?|Luxury shapes trends, stresses exclusivity, scarcity, heritage, controlled distribution; price reinforces prestige. Mainstream follows trends, stresses volume, scale, broad distribution, price competition.",
+"S3 · Resources|Resources vs capabilities; threshold vs distinctive?|Resources: what we have. Capabilities: what we do with them (ingredients vs cooking). Threshold: needed to compete and reach parity. Distinctive: valued by customers, basis of advantage.",
+"S3 · Advantage|Competitive advantage terms?|Advantage: superior performance vs rivals or industry average. Sustainable: over a prolonged period. Parity: same level. Disadvantage: underperforming rivals.",
+"S3 · VRIO|VRIO?|Value (customer value, exploits opportunities or neutralises threats), Rarity, Inimitability, Organisational support (e.g. a patent is useless without a sales force).",
+"S3 · VRIO|Inimitability: three sources?|Complexity (internal linkages, external interconnectedness), causal ambiguity (characteristic and linkage), culture and history (taken for granted, path dependency).",
+"S3 · Value chain|Value chain activities; chain vs system?|Primary: inbound logistics, operations, outbound logistics, marketing and sales, service. Support: procurement, technology development, HRM, infrastructure. Value system: inter-organisational links (make-or-buy, profit pools, partnering).",
+"S3 · Dynamic|Dynamic capabilities and benchmarking?|Teece: ability to renew resources and capabilities as the environment changes: sensing, seizing, reconfiguring. Benchmarking: industry/sector vs best-in-class (any industry).",
+"S4 · Generic|Three generic strategies?|Cost leadership, differentiation, focus (plus hybrid). Competitive advantage comes from structurally lower costs or differentiation valued by customers; Porter adds scope.",
+"S4 · Cost|Cost leadership: four cost drivers?|Input costs, economies of scale, experience curve (unit cost falls with cumulative volume; entry timing and share matter), product/process design. Parity: price at average, keep extra profit. Proximity: close in features, small price cut compensates.",
+"S4 · Differentiation|Differentiation: three drivers?|Product/service attributes (Dyson), customer relationship (Zalando), complements (Apple). Aim: price premium.",
+"S4 · Focus|Focus and hybrid strategies?|Focus: narrow segment, via cost focus (Ryanair) or differentiation focus (Ecover). Needs distinct segment needs, distinct value chains, viable economics. Hybrid: combines cost and differentiation (Southwest); risks: complexity, unstable preferences, stuck in the middle.",
+"S4 · Interaction|Responding to a low-price rival?|Assess the threat (high-cost firm should not simply match), respond by differentiating, or by cost (e.g. merge for scale).",
+"S4 · Models|Business model: three components?|Value creation, value configuration, value capture. A model is not a strategy: rivals can share a model but have different strategies.",
+"S4 · Models|Major business model patterns?|Razor-and-blade (Gillette), freemium (Spotify), peer-to-peer (Airbnb), multi-sided platform (interdependent groups, network effects).",
+"S5 · Corporate|Corporate strategy and parenting advantage?|Corporate strategy is the overall scope and how value is added to the businesses. Parenting advantage: value the head office adds to its SBUs.",
+"S5 · Ansoff|Ansoff matrix?|Market penetration (current products, current markets), product development (new products, current markets), market development (current products, new markets), diversification (new, new; related or unrelated/conglomerate).",
+"S5 · Diversification|Value-creating vs value-destroying drivers?|Creating: economies of scope, dominant logic, superior internal processes, market power. Destroying: responding to decline, spreading risk (shareholders can do it), managerial ambition.",
+"S5 · Integration|Vertical integration vs outsourcing?|Backward (inputs) vs forward (outputs). Williamson’s transaction costs: markets fail with opportunism when few alternatives, complex changing products, specific investments. Weigh relative strategic capabilities against opportunism risk.",
+"S5 · Parenting|Parenting roles and value roles?|Adds value: envisioning, facilitating synergies, coaching, central services, intervening. Destroys: management cost, bureaucracy, obscured performance. Roles: portfolio manager (Apax), synergy manager (Apple), parental developer (risk: crown jewels problem).",
+"S6 · Drivers|Four internationalisation drivers?|Market (similar needs, global customers, transferable marketing), cost (scale, country differences, logistics), government (trade barriers falling, free markets, standards), competitive (interdependence, global rivals).",
+"S6 · Diamond|Porter’s diamond?|Factor conditions, demand conditions, related and supporting industries, firm strategy, structure and rivalry.",
+"S6 · Strategies|Four international strategies?|Export (low integration and responsiveness pressure), multi-domestic (local responsiveness), global (standardised, integrated), transnational (both, most complex).",
+"S6 · CAGE|CAGE framework and entry modes?|Cultural, Administrative/political, Geographic, Economic distance. Entry modes by commitment: exporting, licensing/franchising (low control), joint venture (shared risk, conflict risk), wholly owned subsidiary (full control, high risk).",
+"S7 · Performance|Economic performance vs effectiveness?|Economic: product markets, profitability, financial markets. Effectiveness: balanced scorecard (customer, internal, innovation and learning, financial) and triple bottom line (economic, social, environmental). Compare vs targets, trends, comparators; gap analysis shows shortfalls.",
+"S7 · SAFe|SAFe criteria?|Suitability (fits opportunities, threats, strengths; ranking), Acceptability (3Rs: risk, return, stakeholder reactions), Feasibility (finance, people, resource integration).",
+"S7 · SAFe|Tools for risk and return?|Risk: sensitivity (what-if), financial risk (gearing, liquidity), break-even. Return: ROCE, payback, DCF; shareholder value: TSR and EVA."
+],[
+"S1 · Basics|Negotiation: definition and common traits?|Decision making where two or more parties talk to resolve opposing interests. Conflict of needs, voluntary, give and take; compromise not always required.",
+"S1 · Basics|Distributive vs integrative?|Distributive: win-lose, claim value, opposed interests, short term. Integrative: win-win, create value, congruent interests, long term. Most negotiations mix both.",
+"S1 · Communication|Mehrabian’s 3 Vs; Jakobson’s functions?|Vocal, visual, verbal. Jakobson: emotive, referential, poetic, phatic, metalingual, conative.",
+"S1 · Channels|Channels and the 4 email biases?|Face to face is richest (best for rapport and trust); video, phone, then email are leaner. Email biases: temporal synchrony, burned bridge, squeaky wheel, sinister attribution.",
+"S1 · Framing|Framing and the 7 frames?|A filter on reality; mismatched frames cause conflict. Frames: substantive, outcome, aspiration, process, identity, characterisation, loss/gain.",
+"S1 · Biases|Key cognitive biases and perceptual distortions?|Escalation of commitment, fixed-pie belief, availability, overconfidence, law of small numbers, self-serving, endowment, ignoring others’ cognition, reactive devaluation. Distortions: stereotyping, halo, selective perception, projection.",
+"S1 · Emotions|Responding to negative emotion?|Separate emotion from its expression, turn the table, reflect it back, ask questions to uncover the underlying interest.",
+"S2 · Architecture|International negotiation architecture?|Environment (beyond control: legal and political pluralism, currency, government, instability, ideology, stakeholders, culture), settings (power, conflict level, relationship, style, immediate stakeholders), process (planning, initiating, concessions, closing).",
+"S2 · Salacuse|Salacuse’s 10 cultural factors?|Goal (contract/relationship), attitude (distributive/integrative), negotiators selected (experts/trusted), protocol, communication (direct/indirect), time, risk, team (leader/consensus), agreement (specific/general), emotionalism.",
+"S2 · Hall|Hall’s three categories?|Context (high vs low: French short contracts vs US long ones), time (monochronic vs polychronic), space (personal space, territoriality).",
+"S2 · Hofstede|Hofstede’s six dimensions?|Power distance, uncertainty avoidance, individualism vs collectivism, masculinity vs femininity, long vs short-term orientation, indulgence vs restraint.",
+"S3 · Styles|Five styles?|Dodger (avoiding), dreamer (accommodating), haggler (compromising), competitor (hard bargaining), creative problem solver (collaborating). Style depends on task vs relationship orientation.",
+"S3 · Styles|Strengths and weaknesses per style?|Dodger: avoids bad deals, indecisive. Dreamer: builds relationships, concedes too much. Haggler: quick, accepts lower outcomes. Competitor: persuasive, poor listener, breakdowns. Problem solver: creates value, slow, needs preparation (best for long-term deals).",
+"S3 · Relationships|Three dimensions of relationships; trust types?|Reputation, trust, justice. Calculus-based trust (benefits vs costs), identification-based (shared values and goals). Acting fairly builds trust and reputation.",
+"S3 · Justice|Four types of justice?|Distributive (outcomes), procedural (process), interactional (how parties treat each other), systemic (how organisations treat groups).",
+"S3 · Ethics|Four ethics approaches?|End-result (consequences), duty (rules and laws), social contract (community norms), personalistic (own conscience).",
+"S3 · IRP|Interests, rights, power?|Interests: underlying needs (problem solving). Rights: legitimacy and fairness, often a third party. Power: who can impose pressure. Compare on transaction costs, satisfaction, relationship effect, recurrence. Interests are preferable.",
+"S5 · Prep|Preparation steps?|Issues, bargaining mix, goals and interests, current status, limits, BATNA, assess the other party (TOP), strategies and tactics, meeting plan. Single issue tends to be distributive; multiple issues allow packages.",
+"S5 · Limits|Limits and ZOPA?|Resistance point (worst acceptable deal), target/aspiration point, asking price (first offer). ZOPA: overlap between parties’ resistance points.",
+"S5 · BATNA|BATNA?|Best Alternative To a Negotiated Agreement: protection from bad deals and a source of power. List and evaluate alternatives, set reservation value. Never share it early; do not confuse it with reservation value.",
+"S5 · TOP|Assessing the other party?|Resources, interests, goals, alternatives and limits, reputation and style, authority, strategy and tactics. Strong BATNA means higher demands; weak BATNA means more willingness to settle.",
+"S5 · Strategy|Four strategies?|Avoidance (no relationship, no outcome), accommodation (relationship over outcome), competition (outcome over relationship), collaboration (both). Meeting plan: shared agenda, site, schedule.",
+"S6 · First move|First move (anchor)?|Reference point influencing the whole process; must be credible; start high to settle high, as the price lands between first offer and counter-offer.",
+"S6 · Concessions|Concession patterns?|Concessions trade off and expect reciprocity. Best: decreasing size. Avoid: one big at start, nothing until last minute, equal steps (predictable), concessions beyond bottom line. Keep a logbook.",
+"S6 · Closing|Closing methods (Cellich)?|Incremental (salami), assumption, splitting the difference, alternative, summarising, trial, prompting offers, ultimatums, linkage, concession in reserve.",
+"S6 · Hardball|Hardball tactics and responses?|Tactics: limited authority, threats, personal attacks, bluffing, good cop/bad cop, extreme demands, take-it-or-leave-it, the nibble. Responses: ignore, name them, reciprocate, use teams, build rapport, seek enforceable commitments.",
+"S7 · Integrative|Integrative negotiation: key characteristics?|Expanded pie, focus on commonalities and interests, free flow of information, creativity, solution chosen on objective criteria.",
+"S7 · Process|Four process steps?|Identify and define the problem, discuss interests and needs, generate creative solutions, evaluate and select (claiming value with care).",
+"S7 · Creativity|Five creative methods?|Expanding the pie, logrolling (trade across issues, at least two), non-specific compensation, cutting costs, bridging (new option meeting all needs).",
+"S7 · Barriers|Success factors and difficulties?|Facilitators: trust, clear communication, belief in the other’s position, faith in problem solving. Difficulties: history, belief in distributive, mixed motives, cognitive biases, divergent framing."
+]];
+let k=0,i=0,back=false,rev=false,deck=[],kn=[new Set(),new Set()];
+const $=id=>document.getElementById(id);
+function build(){deck=D[k].map((s,n)=>({n,p:s.split("|")}));if(rev)deck=deck.filter(c=>!kn[k].has(c.n));if(i>=deck.length)i=0;draw()}
+function draw(){const c=$("card");$("st").textContent=deck.length?`${i+1}/${deck.length} · known ${kn[k].size}/${D[k].length}`:"";
+if(!deck.length){c.className="";c.innerHTML="<div class=txt>Nothing left to review. Nice work.</div>";return}
+const p=deck[i].p;c.className=back?"back":"";c.innerHTML=`<div class=tag>${p[0]}</div><div class=txt></div><div class=hint>${back?"Tap to see question":"Tap to reveal answer"}</div>`;c.querySelector(".txt").textContent=back?p[2]:p[1]}
+function go(d){if(!deck.length)return;i=(i+d+deck.length)%deck.length;back=false;draw()}
+function mark(v){if(!deck.length)return;const c=deck[i];v?kn[k].add(c.n):kn[k].delete(c.n);if(rev&&v){deck.splice(i,1);if(i>=deck.length)i=0;back=false;draw()}else go(1)}
+$("card").onclick=()=>{back=!back;draw()};$("fl").onclick=()=>$("card").click();
+$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);$("ok").onclick=()=>mark(true);$("no").onclick=()=>mark(false);
+$("sh").onclick=()=>{for(let a=deck.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[deck[a],deck[b]]=[deck[b],deck[a]]}i=0;back=false;draw()};
+$("rv").onclick=()=>{rev=!rev;$("rv").classList.toggle("on",rev);i=0;back=false;build()};
+[0,1].forEach(n=>$("d"+n).onclick=()=>{k=n;i=0;back=false;$("d0").classList.toggle("on",!n);$("d1").classList.toggle("on",!!n);build()});
+document.onkeydown=e=>{if(e.key=="ArrowRight")go(1);else if(e.key=="ArrowLeft")go(-1);else if(e.key==" "){e.preventDefault();$("card").click()}};
+build();
+</script></main></body></html>
